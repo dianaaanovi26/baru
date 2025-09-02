@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Changed title to be personal for Pelew -->
+    <title>Semangat Pelew - Hidup Penuh Inspirasi & Petualangan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .wave-animation {
+            animation: wave 3s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 2s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #1e40af, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Added game-specific styles and navigation styles */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+        }
+
+        .game-board {
+            display: grid;
+            gap: 2px;
+            background: #1e40af;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .snake-cell, .puzzle-cell {
+            width: 20px;
+            height: 20px;
+            background: #dbeafe;
+            border-radius: 2px;
+        }
+        
+        .snake { background: #2563eb !important; }
+        .food { background: #dc2626 !important; }
+        
+        .color-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .color-button:hover {
+            transform: scale(1.1);
+        }
+
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+
+        .nav-button.active {
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 min-h-screen">
+    <!-- Header -->
+    <header class="text-center py-8 fade-in">
+        <!-- Changed icon and title to be personal for Pelew -->
+        <div class="wave-animation inline-block text-6xl mb-4">💫</div>
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-2 gradient-text">
+            SEMANGAT PELEW
+        </h1>
+        <p class="text-blue-200 text-lg md:text-xl font-light">
+            Kamu Istimewa, Kamu Luar Biasa, Kamu Bisa!
+        </p>
+        <!-- Added personal motivational banner -->
+        <div class="mt-4 bg-white/10 backdrop-blur-sm rounded-full px-6 py-2 inline-block border border-blue-300/30">
+            <span class="text-blue-100 font-medium">✨ Hari ini adalah hari yang sempurna untuk Pelew bersinar! ✨</span>
+        </div>
+    </header>
+
+    <!-- Added navigation between motivational content and games -->
+    <nav class="container mx-auto px-4 mb-8">
+        <div class="flex justify-center space-x-4">
+            <button onclick="showSection('motivation')" id="motivation-btn" class="nav-button active bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold shadow-lg">
+                💫 Motivasi & Inspirasi
+            </button>
+            <button onclick="showSection('games')" id="games-btn" class="nav-button bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-full font-semibold shadow-lg border border-blue-300/30">
+                🎮 Mulai Game Seru!
+            </button>
+        </div>
+    </nav>
+
+    <!-- Motivational Content Section -->
+    <div id="motivation-section" class="section active">
+        <main class="container mx-auto px-4 py-8">
+            <!-- Personal encouragement section for Pelew -->
+            <section class="text-center mb-8 fade-in">
+                <div class="bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-sm rounded-2xl p-6 border border-blue-300/20 pulse-glow">
+                    <h2 class="text-2xl font-bold text-white mb-4">🌟 Pesan Khusus untuk Pelew 🌟</h2>
+                    <p class="text-blue-100 text-lg leading-relaxed">
+                        <strong>Pelew yang hebat!</strong> Kamu memiliki kekuatan luar biasa di dalam dirimu. 
+                        Setiap langkah yang kamu ambil adalah bukti keberanian dan tekadmu yang kuat. 
+                        <span class="text-yellow-300 font-semibold">Jangan pernah meragukan kemampuanmu!</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Motivational Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-blue-300/20 fade-in hover:transform hover:scale-105 transition-all duration-300">
+                    <div class="text-4xl mb-4 text-center">🚀</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Pelew Si Pemberani</h3>
+                    <p class="text-blue-100 leading-relaxed">
+                        <strong>Pelew,</strong> kamu lahir untuk melakukan hal-hal besar! Jangan takut mengambil risiko dan keluar dari zona nyaman. 
+                        <span class="text-yellow-300">Dunia menunggu kontribusi luar biasamu!</span>
+                    </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-blue-300/20 fade-in hover:transform hover:scale-105 transition-all duration-300">
+                    <div class="text-4xl mb-4 text-center">💎</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Pelew Si Istimewa</h3>
+                    <p class="text-blue-100 leading-relaxed">
+                        Tidak ada yang seperti <strong>Pelew</strong> di dunia ini! Keunikanmu adalah kekuatanmu. 
+                        <span class="text-yellow-300">Jangan pernah mencoba menjadi orang lain, karena kamu sudah sempurna apa adanya!</span>
+                    </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-blue-300/20 fade-in hover:transform hover:scale-105 transition-all duration-300">
+                    <div class="text-4xl mb-4 text-center">🌈</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Pelew Si Inspiratif</h3>
+                    <p class="text-blue-100 leading-relaxed">
+                        <strong>Pelew,</strong> kehadiranmu membawa warna dalam hidup orang lain! 
+                        Terus berbagi energi positifmu dan <span class="text-yellow-300">jadilah cahaya yang menerangi hari-hari orang di sekitarmu!</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Main Quote Section -->
+            <section class="text-center mb-12 fade-in">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-blue-300/20 max-w-4xl mx-auto pulse-glow">
+                    <blockquote class="text-2xl md:text-3xl font-light text-white mb-6 leading-relaxed">
+                        "Hey <span class="font-bold text-yellow-300">Pelew</span>! Kamu tidak diciptakan untuk hidup biasa-biasa saja. 
+                        <span class="font-semibold text-blue-200">Kamu diciptakan untuk bersinar, menginspirasi, dan mengubah dunia dengan caramu sendiri!</span>"
+                    </blockquote>
+                    <div class="flex justify-center items-center space-x-4 text-blue-200">
+                        <div class="w-12 h-0.5 bg-blue-300"></div>
+                        <span class="font-medium">Pesan untuk Pelew ✨</span>
+                        <div class="w-12 h-0.5 bg-blue-300"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily affirmations section for Pelew -->
+            <section class="mb-12 fade-in">
+                <div class="bg-gradient-to-r from-purple-600/20 to-blue-600/20 backdrop-blur-sm rounded-2xl p-8 border border-blue-300/20">
+                    <h3 class="text-2xl font-bold text-white mb-6 text-center">💪 Afirmasi Harian untuk Pelew 💪</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white/10 rounded-lg p-4">
+                            <p class="text-blue-100 font-medium">"Aku, Pelew, adalah pribadi yang luar biasa dan penuh potensi!"</p>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4">
+                            <p class="text-blue-100 font-medium">"Setiap hari, aku semakin kuat dan semakin percaya diri!"</p>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4">
+                            <p class="text-blue-100 font-medium">"Aku pantas mendapatkan kebahagiaan dan kesuksesan!"</p>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4">
+                            <p class="text-blue-100 font-medium">"Aku memiliki kemampuan untuk meraih semua impianku!"</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily Motivation -->
+            <section class="text-center fade-in">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-blue-300/20 max-w-2xl mx-auto pulse-glow">
+                    <h3 class="text-2xl font-bold text-white mb-6">🌅 Motivasi Harian untuk Pelew 🌅</h3>
+                    <div id="daily-quote" class="text-lg text-blue-100 mb-6 leading-relaxed font-medium"></div>
+                    <button onclick="generateQuote()" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Berikan Semangat Baru untuk Pelew! 🚀
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Games Section -->
+    <div id="games-section" class="section">
+        <!-- Score Dashboard -->
+        <div class="container mx-auto px-4 mb-8">
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-blue-300/20 max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold text-white text-center mb-4">🏆 Dashboard Game Pelew</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="bg-blue-600/30 rounded-lg p-3">
+                        <div class="text-2xl font-bold text-white" id="total-score">0</div>
+                        <div class="text-blue-200 text-sm">Total Skor</div>
+                    </div>
+                    <div class="bg-blue-600/30 rounded-lg p-3">
+                        <div class="text-2xl font-bold text-white" id="games-played">0</div>
+                        <div class="text-blue-200 text-sm">Game Dimainkan</div>
+                    </div>
+                    <div class="bg-blue-600/30 rounded-lg p-3">
+                        <div class="text-2xl font-bold text-white" id="best-score">0</div>
+                        <div class="text-blue-200 text-sm">Skor Terbaik</div>
+                    </div>
+                    <div class="bg-blue-600/30 rounded-lg p-3">
+                        <div class="text-2xl font-bold text-white" id="level">1</div>
+                        <div class="text-blue-200 text-sm">Level</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Grid -->
+        <main class="container mx-auto px-4 py-8">
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <!-- Color Memory Game -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-blue-300/20 fade-in">
+                    <div class="text-4xl mb-4 text-center">🌈</div>
+                    <h3 class="text-xl font-semibold text-white mb-3 text-center">Memory Colors</h3>
+                    <div id="color-game" class="flex flex-wrap justify-center gap-2 mb-4">
+                        <div class="color-button" style="background: #ef4444;" onclick="colorClick(0)"></div>
+                        <div class="color-button" style="background: #22c55e;" onclick="colorClick(1)"></div>
+                        <div class="color-button" style="background: #eab308;" onclick="colorClick(2)"></div>
+                        <div class="color-button" style="background: #8b5cf6;" onclick="colorClick(3)"></div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-white mb-2">Level: <span id="color-level">1</span></div>
+                        <button onclick="startColorGame()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+                            Mulai Game
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Math Challenge -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-blue-300/20 fade-in">
+                    <div class="text-4xl mb-4 text-center">🧮</div>
+                    <h3 class="text-xl font-semibold text-white mb-3 text-center">Math Challenge</h3>
+                    <div class="bg-blue-900/50 p-4 rounded-lg mb-4">
+                        <div id="math-question" class="text-2xl text-white text-center mb-2">Klik mulai!</div>
+                        <input type="number" id="math-input" class="w-full p-2 rounded bg-white/20 text-white text-center" placeholder="Jawaban" disabled>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-white mb-2">Skor: <span id="math-score">0</span></div>
+                        <button onclick="startMath()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg">
+                            Mulai Challenge
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game motivation -->
+            <section class="text-center mb-12 fade-in">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-blue-300/20 max-w-4xl mx-auto">
+                    <blockquote class="text-2xl md:text-3xl font-light text-white mb-6 leading-relaxed">
+                        "Hai Pelew! Setiap game yang kamu mainkan adalah latihan untuk menghadapi tantangan hidup. 
+                        <span class="font-semibold text-blue-200">Jangan pernah menyerah dan terus berlatih!</span>"
+                    </blockquote>
+                    <div class="flex justify-center items-center space-x-4 text-blue-200">
+                        <div class="w-12 h-0.5 bg-blue-300"></div>
+                        <span class="font-medium">Semangat Gaming untuk Pelew</span>
+                        <div class="w-12 h-0.5 bg-blue-300"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-blue-200">
+        <div class="wave-animation inline-block text-2xl mb-2">💫</div>
+        <p class="font-light"><strong>Pelew,</strong> kamu adalah bintang yang bersinar terang! Terus berkarya dan jangan pernah menyerah!</p>
+        <p class="text-sm mt-2 text-blue-300">✨ Dibuat dengan cinta untuk Pelew yang luar biasa ✨</p>
+    </footer>
+
+    <script>
+        
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-button').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('bg-white/10', 'hover:bg-white/20');
+                btn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.add('active');
+            
+            // Activate selected nav button
+            const activeBtn = document.getElementById(sectionName + '-btn');
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('bg-white/10', 'hover:bg-white/20');
+            activeBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+        }
+
+        // Motivational quotes for Pelew
+        const quotes = [
+            "Pelew yang hebat! Kamu memiliki kekuatan untuk mengubah dunia dengan senyumanmu!",
+            "Hey Pelew, setiap tantangan adalah kesempatan untuk menunjukkan betapa luar biasanya kamu!",
+            "Pelew, kamu tidak sendirian! Semesta mendukung setiap langkah positif yang kamu ambil!",
+            "Ingat Pelew, kamu sudah melewati 100% dari hari-hari tersulit dalam hidupmu. Kamu pasti bisa!",
+            "Pelew yang istimewa, keunikanmu adalah hadiah terbesar yang bisa kamu berikan kepada dunia!",
+            "Jangan pernah meragukan dirimu, Pelew! Kamu diciptakan untuk hal-hal yang menakjubkan!",
+            "Pelew, setiap hari adalah kanvas kosong untuk kamu lukis dengan warna-warna kebahagiaan!",
+            "Kamu adalah inspirasi, Pelew! Bahkan ketika kamu tidak menyadarinya, kamu membuat perbedaan!",
+            "Pelew yang kuat, percayalah bahwa yang terbaik belum terjadi dalam hidupmu!",
+            "Hey Pelew, kamu memiliki semua yang dibutuhkan untuk meraih impian-impianmu!"
+        ];
+
+        function generateQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('daily-quote').textContent = randomQuote;
+            
+            const quoteElement = document.getElementById('daily-quote');
+            quoteElement.style.transform = 'scale(0.95)';
+            quoteElement.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                quoteElement.style.transform = 'scale(1)';
+                quoteElement.style.opacity = '1';
+                quoteElement.style.transition = 'all 0.3s ease';
+            }, 100);
+        }
+
+        // Game functionality
+        let totalScore = 0;
+        let gamesPlayed = 0;
+        let bestScore = 0;
+        let currentLevel = 1;
+
+        function updateDashboard() {
+            document.getElementById('total-score').textContent = totalScore;
+            document.getElementById('games-played').textContent = gamesPlayed;
+            document.getElementById('best-score').textContent = bestScore;
+            document.getElementById('level').textContent = currentLevel;
+        }
+
+        function addScore(points) {
+            totalScore += points;
+            if (points > bestScore) bestScore = points;
+            gamesPlayed++;
+            if (totalScore > currentLevel * 100) currentLevel++;
+            updateDashboard();
+        }
+
+        // Color Memory Game
+        let colorSequence = [];
+        let playerSequence = [];
+        let colorLevel = 1;
+        let showingSequence = false;
+
+        function startColorGame() {
+            colorSequence = [];
+            playerSequence = [];
+            colorLevel = 1;
+            document.getElementById('color-level').textContent = colorLevel;
+            nextColorRound();
+        }
+
+        function nextColorRound() {
+            playerSequence = [];
+            colorSequence.push(Math.floor(Math.random() * 4));
+            showSequence();
+        }
+
+        function showSequence() {
+            showingSequence = true;
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < colorSequence.length) {
+                    const buttons = document.querySelectorAll('.color-button');
+                    buttons[colorSequence[i]].style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        buttons[colorSequence[i]].style.transform = 'scale(1)';
+                    }, 300);
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    showingSequence = false;
+                }
+            }, 600);
+        }
+
+        function colorClick(index) {
+            if (showingSequence) return;
+            
+            playerSequence.push(index);
+            
+            if (playerSequence[playerSequence.length - 1] !== colorSequence[playerSequence.length - 1]) {
+                addScore(colorLevel * 5);
+                alert(`Game Over! Level: ${colorLevel}`);
+                return;
+            }
+            
+            if (playerSequence.length === colorSequence.length) {
+                colorLevel++;
+                document.getElementById('color-level').textContent = colorLevel;
+                setTimeout(nextColorRound, 1000);
+            }
+        }
+
+        // Math Challenge
+        let mathScore = 0;
+        let mathQuestion = {};
+
+        function generateMathQuestion() {
+            const operations = ['+', '-', '*'];
+            const op = operations[Math.floor(Math.random() * operations.length)];
+            let a = Math.floor(Math.random() * 20) + 1;
+            let b = Math.floor(Math.random() * 20) + 1;
+            
+            if (op === '*') {
+                a = Math.floor(Math.random() * 10) + 1;
+                b = Math.floor(Math.random() * 10) + 1;
+            }
+            
+            mathQuestion = {
+                text: `${a} ${op} ${b}`,
+                answer: op === '+' ? a + b : op === '-' ? a - b : a * b
+            };
+            
+            document.getElementById('math-question').textContent = mathQuestion.text + ' = ?';
+        }
+
+        function startMath() {
+            mathScore = 0;
+            document.getElementById('math-score').textContent = mathScore;
+            const input = document.getElementById('math-input');
+            input.disabled = false;
+            input.value = '';
+            input.focus();
+            generateMathQuestion();
+            
+            input.onkeypress = function(e) {
+                if (e.key === 'Enter') {
+                    if (parseInt(this.value) === mathQuestion.answer) {
+                        mathScore += 10;
+                        document.getElementById('math-score').textContent = mathScore;
+                        this.value = '';
+                        generateMathQuestion();
+                    } else {
+                        addScore(mathScore);
+                        alert(`Salah! Skor akhir: ${mathScore}`);
+                        this.disabled = true;
+                    }
+                }
+            };
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            generateQuote();
+            updateDashboard();
+            
+            // Add floating animation to cards
+            const cards = document.querySelectorAll('.hover\\:transform');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
